@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}
+<section class="wide" style="max-width:420px;margin:20px auto;width:100%"><h2>Sign in as</h2>
+<div class="cards">{% for k, v in roles.items() %}<a href="{{ url_for('login', role=k) }}">{{ v }} login</a>{% endfor %}</div></section>
+{% endblock %}

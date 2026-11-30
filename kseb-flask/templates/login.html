@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<section class="wide" style="max-width:420px;margin:20px auto;width:100%"><h2>{{ roles[role] }} login</h2>
+<form method="post">
+<label>{{ 'Consumer number' if role == 'consumer' else 'Username' }}</label><input name="username" required autofocus>
+<label>Password</label><input name="password" type="password" required>
+<button>Sign in</button></form>
+{% if role == 'consumer' %}<p><a href="{{ url_for('register') }}">New consumer? Create an account</a></p>
+{% else %}<p class="mute">Demo: {{ {'office':'office / office123','admin':'admin / admin123','technician':'anil, rajesh or biju / tech123'}[role] }}</p>{% endif %}
+<p><a href="{{ url_for('home') }}">Back</a></p></section>
+{% endblock %}

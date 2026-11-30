@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSEB Complaint Tracker</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><h1>⚡ KSEB Complaint Tracker</h1>
+{% if session.role %}<span>{{ session.name }} ({{ session.role }}) · <a href="{{ url_for('logout') }}">Sign out</a></span>{% endif %}</header>
+<main>
+{% with m = get_flashed_messages() %}{% for x in m %}<div class="flash">{{ x }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main></body></html>

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<section class="wide"><h2>All complaints</h2>
+{% for c in rows %}<div class="row"><b>{{ c.code }}</b> <span class="pill">{{ c.status }}</span>
+<span class="mute">{{ c.fault_type }} · {{ c.area }} · consumer {{ c.consumer_no }}</span>
+<div class="mute">{{ c.description }}</div>
+{% if c.lat %}<a href="https://www.google.com/maps?q={{ c.lat }},{{ c.lng }}" target="_blank">View on Google Maps</a>{% endif %}
+{% if c.photo %} · <a href="{{ url_for('static', filename='uploads/' + c.photo) }}" target="_blank">View photo</a>{% endif %}
+{% if c.status == 'Registered' %}
+<form class="inline" method="post" action="{{ url_for('assign', cid=c.id) }}">
+<select name="technician_id" required><option value="">Technician…</option>{% for t in techs %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select>
+<button>Assign</button></form>
+{% else %}<div class="mute">Technician: {{ c.tech_name }}</div>{% endif %}</div>
+{% else %}<p class="mute">No complaints yet.</p>{% endfor %}</section>
+{% endblock %}

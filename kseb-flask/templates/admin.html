@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block body %}
+<section><h2>Summary</h2><table>
+<tr><th>Total complaints</th><td>{{ total }}</td></tr><tr><th>Open</th><td>{{ open_n }}</td></tr>
+<tr><th>Average resolution time</th><td>{{ avg if avg is not none else '–' }} min</td></tr></table>
+<h2 style="margin-top:18px">Area-wise faults</h2><table>{% for a in areas %}<tr><td>{{ a.area }}</td><td>{{ a.n }}</td></tr>{% endfor %}</table></section>
+<section><h2>Technician performance</h2><table><tr><th>Name</th><th>Resolved</th><th>Avg. time</th></tr>
+{% for n, r, a in techs %}<tr><td>{{ n }}</td><td>{{ r }}</td><td>{{ a if a is not none else '–' }} min</td></tr>{% endfor %}</table></section>
+{% endblock %}

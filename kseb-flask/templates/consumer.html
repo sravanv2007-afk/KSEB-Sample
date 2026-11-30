@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block body %}
+<section><h2>Report a fault</h2>
+<form method="post" action="{{ url_for('new_complaint') }}" enctype="multipart/form-data">
+<label>Fault type</label><select name="fault_type">{% for f in faults %}<option>{{ f }}</option>{% endfor %}</select>
+<label>Area</label><input name="area" placeholder="e.g. Perambra" required>
+<label>Description</label><textarea name="description" rows="3"></textarea>
+<label>Photo</label><input type="file" name="photo" accept="image/*">
+<input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng">
+<button type="button" class="alt" id="gps">Use my location</button> <span class="mute" id="gpsmsg"></span><br>
+<button>Register complaint</button></form></section>
+<section><h2>My complaints</h2>
+{% for c in rows %}<div class="row"><b>{{ c.code }}</b> <span class="pill">{{ c.status }}</span>
+<div class="mute">{{ c.fault_type }} · {{ c.area }} · registered {{ c.created_at }}</div>
+<div>{% if c.tech_name %}Technician: {{ c.tech_name }}, {{ c.tech_phone }}{% else %}No technician assigned yet{% endif %}</div>
+{% if c.eta and c.status != 'Resolved' %}<div>Estimated restoration: {{ c.eta }}</div>{% endif %}
+{% if c.resolved_at %}<div>Power restored at {{ c.resolved_at }}</div>{% endif %}
+<div class="bar">{% for s in stages %}<i class="{{ 'd' if loop.index0 <= stages.index(c.status) }}"></i>{% endfor %}</div></div>
+{% else %}<p class="mute">No complaints yet.</p>{% endfor %}</section>
+<section class="wide"><h2>Notifications (simulated push/SMS)</h2>
+{% for n in notes %}<div class="row">{{ n.message }} <span class="mute">{{ n.at }}</span></div>{% else %}<p class="mute">Messages appear here at every stage.</p>{% endfor %}</section>
+<script>
+document.getElementById('gps').onclick=()=>navigator.geolocation.getCurrentPosition(p=>{
+ lat.value=p.coords.latitude;lng.value=p.coords.longitude;gpsmsg.textContent='Location captured';},
+ ()=>gpsmsg.textContent='Allow location access in the browser');
+</script>
+{% endblock %}

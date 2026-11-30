@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block body %}
+<section class="wide"><h2>My jobs</h2>
+{% for c in jobs %}<div class="row"><b>{{ c.code }}</b> <span class="pill">{{ c.status }}</span>
+<div class="mute">{{ c.fault_type }} · {{ c.area }} · {{ c.description }}</div>
+{% if c.lat %}<a href="https://www.google.com/maps?q={{ c.lat }},{{ c.lng }}" target="_blank">Open location</a>{% endif %}
+<form class="inline" method="post" action="{{ url_for('update', cid=c.id) }}">
+<input name="remark" placeholder="Remark (optional)"><button>{{ nxt[c.status][0] }}</button></form></div>
+{% else %}<p class="mute">No open jobs.</p>{% endfor %}</section>
+{% endblock %}
